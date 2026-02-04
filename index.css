@@ -1,0 +1,122 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --font-heading: "Outfit", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  --text-color: #0d1117;
+  --bg-color: #ffffff;
+
+  --text-6xl: 3.75rem;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-color);
+  background: var(--bg-color);
+  width: 100dvw;
+  height: 100dvh;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.message {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  opacity: 0;
+  transform: translateY(50px);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.message.visible {
+  animation: showMessage 3s ease-in-out forwards;
+}
+
+.message .content {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: var(--text-6xl);
+}
+
+.overlay-container {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  z-index: 5;
+}
+
+.overlay {
+  flex: 1;
+  height: 100%;
+  opacity: 1;
+  transform: translateX(0);
+  animation: none;
+  will-change: transform, opacity;
+}
+
+.overlay:nth-child(1) { background: #fe3d3d; }
+.overlay:nth-child(2) { background: #b2ec2b; }
+.overlay:nth-child(3) { background: #25f961; }
+.overlay:nth-child(4) { background: #30b0f5; }
+.overlay:nth-child(5) { background: #fd9cb4; }
+
+.overlay.animate-in {
+  animation: slide-in 6s cubic-bezier(0.175, 0.885, 0.32, 1.275)
+    calc(var(--idx) * 100ms) forwards;
+}
+
+.overlay.animate-out {
+  animation: slide-out 6s cubic-bezier(0.175, 0.885, 0.32, 1.275)
+    calc(var(--idx) * 100ms) forwards;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(calc(var(--idx) * -100%));
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-out {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(calc(var(--idx) * -100%));
+    opacity: 1;
+  }
+}
+
+@keyframes showMessage {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
